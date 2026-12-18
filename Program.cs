@@ -1,4 +1,7 @@
-﻿int attendence = 83;
-string status = (attendence >= 75) ? "pass" : "fail";
+﻿Console.WriteLine("Enter Name:-");
+string name = Console.ReadLine();
 
-Console.WriteLine(status);
+Console.Write("Enter your birth year: ");
+int.TryParse(Console.ReadLine(), out int birthyear);
+
+Console.WriteLine($"Hi {name}, you are roughly {2026 - birthyear} years old.");
