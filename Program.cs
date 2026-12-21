@@ -1,45 +1,55 @@
-﻿int attendence = 78;
+﻿using System;
 
-if (attendence >= 75)
+class Game
 {
-    Console.WriteLine("ELIGIBLE for exam");
+    public interface IFlyable{
+        void fly();
+    }
+    class Character
+    {
+        public virtual void Attack()
+        {
+            Console.WriteLine("Fight Started");
+        }
+
+        protected static bool isFlyable = true;
+    }
+
+    class Warrior : Character,IFlyable
+    {
+        public override void Attack()
+        {
+            Console.WriteLine("The character has attacked with fist");
+        }
+
+        public virtual void HasEnter()
+        {
+            Console.WriteLine("The warrior is out of the maze");
+        }
+
+        public virtual void fly(){
+            Console.WriteLine("The warrior started flying");
+        }
+    }
+
+    class Mage : Warrior
+    {
+        public override void HasEnter()
+        {
+            Console.WriteLine("The warrior has entered the maze");
+            isFlyable = false;
+        }
+    }
+
+    public static void Main()
+    {
+        Character c1 = new Character();
+        Warrior w1 = new Warrior();
+        Mage m1 = new Mage();
+
+        c1.Attack();
+        w1.Attack();
+        w1.HasEnter();
+        m1.HasEnter();
+    }
 }
-else
-{
-    Console.WriteLine("Attendence Shortage");
-}
-
-string status = (attendence >= 75) ? "pass" : "detained";
-
-Console.WriteLine("Status: " + status);
-
-var name = "Prince";
-Console.WriteLine($"Hello {name}");
-
-for (int i = 1; i <= 3; i++)
-{
-    Console.WriteLine($"Attempt {i}");
-}
-
-var battery = 10;
-
-while (battery > 0)
-{
-    Console.WriteLine($"Your battery percentage is {battery}");
-    battery--;
-}
-
-string[] squads = { "Quantum", "Start Stack", "Binary Marvels", "Vibranium Core" };
-
-foreach (var squad in squads)
-{
-    Console.WriteLine(squad);
-}
-
-Console.WriteLine("Enter your name:");
-string? userName = Console.ReadLine();
-
-Console.Write("Enter your birth year: ");
-int.TryParse(Console.ReadLine(), out int birthYear);
-
-Console.WriteLine($"Hi {userName}, you are roughly {2026 - birthYear} years old.");
